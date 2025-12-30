@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Exercice 4.2</title>
+    <style>
+        .cadre {
+            width: 180px;
+            background-color: #ddd;
+            padding: 10px;
+            border: 2px solid black;
+        }
+        .ecran {
+            width: 170px;
+            margin-bottom: 10px;
+            text-align: right;
+        }
+        .touche {
+            width: 40px;
+            height: 40px;
+            margin: 1px;
+            cursor: pointer;
+        }
+        .grand-btn {
+            width: 85px; 
+        }
+    </style>
+</head>
+<body>
+
+    <div class="cadre">
+        <form name="calculette">
+            <input type="text" name="afficheur" class="ecran"><br>
+            
+            <input type="button" value="C" class="touche" onclick="vid()">
+            <input type="button" value="/" class="touche" onclick="add('/')">
+            <input type="button" value="*" class="touche" onclick="add('*')">
+            <input type="button" value="-" class="touche" onclick="add('-')"><br>
+            
+            <input type="button" value="7" class="touche" onclick="add('7')">
+            <input type="button" value="8" class="touche" onclick="add('8')">
+            <input type="button" value="9" class="touche" onclick="add('9')">
+            <input type="button" value="+" class="touche" onclick="add('+')"><br>
+            
+            <input type="button" value="4" class="touche" onclick="add('4')">
+            <input type="button" value="5" class="touche" onclick="add('5')">
+            <input type="button" value="6" class="touche" onclick="add('6')">
+            <input type="button" value="=" class="touche" onclick="calcul()"><br>
+            
+            <input type="button" value="1" class="touche" onclick="add('1')">
+            <input type="button" value="2" class="touche" onclick="add('2')">
+            <input type="button" value="3" class="touche" onclick="add('3')">
+            <input type="button" value="." class="touche" onclick="add('.')"><br>
+            
+            <input type="button" value="0" class="touche grand-btn" onclick="add('0')">
+        </form>
+    </div>
+
+    <script language="javascript">
+        
+        function add(v) {
+            document.calculette.afficheur.value += v;
+        }
+
+        
+        function vid() {
+            document.calculette.afficheur.value = "";
+        }
+
+        
+        function calcul() {
+            var expression = document.calculette.afficheur.value;
+            
+            try {
+                document.calculette.afficheur.value = eval(expression);
+            } catch(e) {
+                alert("Erreur de syntaxe");
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Exercice 10 : Modal</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; }
+        
+        #fondModal {
+            display: none; 
+            position: fixed; top: 0; left: 0;
+            width: 100%; height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+        
+        #boiteModal {
+            background-color: white;
+            width: 300px;
+            margin: 100px auto; 
+            padding: 20px;
+            border-radius: 5px;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Exemple de Modal</h2>
+    <p>Le contenu de la page est ici.</p>
+    <input type="button" value="Ouvrir la Modal" onclick="ouvrir()">
+
+    <div id="fondModal">
+        <div id="boiteModal">
+            <h3>Notification</h3>
+            <p>Ceci est une boîte de dialogue personnalisée !</p>
+            <input type="button" value="Fermer" onclick="fermer()">
+        </div>
+    </div>
+
+    <script language="javascript">
+        function ouvrir() {
+            document.getElementById("fondModal").style.display = "block";
+        }
+
+        function fermer() {
+            document.getElementById("fondModal").style.display = "none";
+        }
+    </script>
+</body>
+</html>

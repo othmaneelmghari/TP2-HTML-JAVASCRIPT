@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Exercice 7 : Timer</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; padding-top: 50px; }
+        .chrono {
+            font-size: 30px;
+            font-weight: bold;
+            color: #d35400;
+            border: 2px solid #d35400;
+            padding: 20px;
+            display: inline-block;
+            border-radius: 10px;
+            background-color: #fdebd0;
+        }
+    </style>
+</head>
+<body onload="demarrerChrono()">
+
+    <h2>Temps écoulé depuis le chargement</h2>
+    
+    <div class="chrono" id="affichageTimer">
+        0 secondes
+    </div>
+
+    <script language="javascript">
+        var secondes = 0;
+
+        function demarrerChrono() {
+            window.setInterval(miseAJour, 1000);
+        }
+
+        function miseAJour() {
+            secondes++; 
+            var zone = document.getElementById("affichageTimer");
+            zone.innerHTML = secondes + " secondes";
+        }
+    </script>
+</body>
+</html>

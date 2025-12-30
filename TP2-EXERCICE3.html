@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Exercice 3</title>
+    
+</head>
+<body>
+<h3>Exercice 3 : Validation</h3>
+    <form name="Form" >
+        Nom: <input type="text" name="nom" id="nom"><br><br>
+        Email: <input type="text" name="email" id="email"><br><br>
+        <input type="button" value="valider" onclick="return validerForm()">
+    </form>
+
+    <script>
+        function validerForm() {
+            var nom = document.getElementById("nom").value;
+            var email = document.getElementById("email").value;
+
+            if (nom === "" || email === "") {
+                alert("Veuillez remplir tous les champs !");
+                return false; 
+            }
+            alert("Formulaire envoyé !");
+            return true;
+        }
+    </script>
+</body>
+    </html>

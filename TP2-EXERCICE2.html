@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Exercice 2</title>
+    <style>
+        #texteSecret {
+            border: 1px solid black;
+            padding: 10px;
+            background-color: #eee;
+            width: 300px;
+            display: block; 
+        }
+    </style>
+</head>
+<body>
+
+    <p id="texteSecret">Voici le texte qu'on peut cacher ou afficher.</p>
+    
+    <input type="button" value="Masquer" id="btn" onclick="basculer()">
+
+    <script language="javascript">
+        function basculer() {
+            var txt = document.getElementById("texteSecret");
+            var bouton = document.getElementById("btn");
+
+            if (txt.style.display == "none") {
+                txt.style.display = "block"; 
+                bouton.value = "Masquer";
+            } else {
+                txt.style.display = "none";  
+                bouton.value = "Afficher";
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Exercice 9 : To-Do List</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; }
+        .todo-box { border: 1px solid #ccc; padding: 20px; width: 300px; }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 5px; }
+        .btn-suppr {
+            background-color: #ff4444; color: white; border: none;
+            margin-left: 10px; cursor: pointer; font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="todo-box">
+        <h3>Ma liste de tâches</h3>
+        <input type="text" id="tacheInput" placeholder="Nouvelle tâche...">
+        <input type="button" value="Ajouter" onclick="ajouterTache()">
+        
+        <ul id="maListe">
+            <li>Étudier le JavaScript <input type="button" value="Supprimer" class="btn-suppr" onclick="supprimer(this)"></li>
+            <li>Faire la sieste <input type="button" value="Supprimer" class="btn-suppr" onclick="supprimer(this)"></li>
+        </ul>
+    </div>
+
+    <script language="javascript">
+        function ajouterTache() {
+            var input = document.getElementById("tacheInput");
+            var texte = input.value;
+            
+            if (texte == "") {
+                alert("Écrivez quelque chose !");
+                return;
+            }
+
+            var liste = document.getElementById("maListe");
+            
+            liste.innerHTML += "<li>" + texte + " <input type='button' value='Supprimer' class='btn-suppr' onclick='supprimer(this)'></li>";
+            
+            input.value = ""; 
+        }
+
+        function supprimer(bouton) {
+            var ligne = bouton.parentNode;
+            ligne.style.display = "none";
+        }
+    </script>
+</body>
+</html>

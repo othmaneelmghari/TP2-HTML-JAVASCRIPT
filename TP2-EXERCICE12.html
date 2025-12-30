@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html >
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+        }
+
+        #container {
+            display: grid;
+            gap: 15px; 
+        }
+
+        .box {
+            background-color: lightblue;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Exercice 12 :</h2>
+
+    <div id="container">
+        <div class="box">Boite1</div>
+        <div class="box">Boite2</div>
+        <div class="box">Boite3</div>
+        <div class="box">Boite4</div>
+    </div>
+
+    <script>
+        const container = document.getElementById('container');
+        function adapterLayout() {
+            const largeurEcran = window.innerWidth;
+            if (largeurEcran > 800) {
+                container.style.gridTemplateColumns = "1fr 1fr";
+            } 
+            else {
+                container.style.gridTemplateColumns = "1fr";
+            }
+        }
+        window.addEventListener('resize', adapterLayout);
+        adapterLayout();
+    </script>
+</body>
+</html>
